@@ -223,7 +223,6 @@ export function createConfiguredMap(options) {
 
     setupPermalinkAndViewState({
         map,
-        windowRef,
         localStorageRef,
         mapViewStorageKey: initialState.mapViewStorageKey,
         permalinkParams: initialState.permalinkParams,

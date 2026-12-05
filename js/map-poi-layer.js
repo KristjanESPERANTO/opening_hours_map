@@ -134,7 +134,7 @@ function appendOpeningHoursDetails(options) {
     } = options;
 
     try {
-        const comment = htmlEscape(data._it_object.getComment() || '');
+        const comment = data._it_object.getComment() || '';
         let nextText = text;
 
         switch (data._it_object.getStateString(true)) {
@@ -153,12 +153,12 @@ function appendOpeningHoursDetails(options) {
 
         const prettified = data._oh_object.prettifyValue();
         if (data._oh_value != prettified) {
-            nextText += `<br/>${prettifiedLabel}: <div class="v">${htmlEscape(prettified)}</div>`;
+            nextText += `<br/>${prettifiedLabel}: <div class="v">${prettified}</div>`;
         }
 
         const warnings = data._oh_object.getWarnings();
         if (warnings.length > 0) {
-            nextText += `<br/>Warnings: <div class="v">${warnings.map(warning => htmlEscape(warning)).join('<br/>\n')}</div>`;
+            nextText += `<br/>Warnings: <div class="v">${warnings.join('<br/>\n')}</div>`;
         }
 
         data._it_object.setDate(reftime);

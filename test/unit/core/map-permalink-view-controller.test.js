@@ -71,19 +71,6 @@ function createStorageDouble(rawSavedValue) {
 function baseOptions(overrides = {}) {
     return {
         mapViewStorageKey: 'opening_hours_map_view',
-        permalinkParams: {
-            filter: 'none',
-            tags: 'opening_hours',
-        },
-        onPermalinkControl: () => {},
-        windowRef: {
-            location: {
-                pathname: '/index.html',
-            },
-            history: {
-                replaceState: () => {},
-            },
-        },
         onPersistError: () => {},
         onRestoreError: () => {},
         fallbackBoundsWgs84: {
@@ -163,77 +150,5 @@ test('map-permalink-view-controller', async t => {
         assert.ok(Number.isFinite(parsed.lon));
         assert.ok(Number.isFinite(parsed.lat));
         assert.strictEqual(parsed.zoom, 13);
-    });
-
-    await t.test('exposes permalink control and updates URL with view/filter/tags', () => {
-        const doubles = createMapAndViewTestDoubles();
-        const storage = createStorageDouble(null);
-        const replaceCalls = [];
-        let permalinkControl;
-
-        setupPermalinkAndViewState(baseOptions({
-            map: doubles.map,
-            localStorageRef: storage,
-            hasViewInUrl: true,
-            permalinkParams: {
-                filter: 'open',
-                tags: 'opening_hours:kitchen',
-            },
-            onPermalinkControl: control => {
-                permalinkControl = control;
-            },
-            windowRef: {
-                location: {
-                    pathname: '/map.html',
-                },
-                history: {
-                    replaceState: (...args) => {
-                        replaceCalls.push(args);
-                    },
-                },
-            },
-        }));
-
-        assert.ok(permalinkControl);
-        assert.strictEqual(typeof permalinkControl.updateLink, 'function');
-
-        permalinkControl.updateLink();
-
-        assert.ok(replaceCalls.length >= 1);
-        const url = replaceCalls[replaceCalls.length - 1][2];
-        assert.ok(url.startsWith('/map.html?'));
-        assert.ok(url.includes('lat='));
-        assert.ok(url.includes('lon='));
-        assert.ok(url.includes('zoom='));
-        assert.ok(url.includes('filter=open'));
-        assert.ok(url.includes('tags=opening_hours%3Akitchen'));
-    });
-
-    await t.test('updates permalink on moveend after persisting map view', () => {
-        const doubles = createMapAndViewTestDoubles([900000, 6500000], 13);
-        const storage = createStorageDouble(null);
-        const replaceCalls = [];
-
-        setupPermalinkAndViewState(baseOptions({
-            map: doubles.map,
-            localStorageRef: storage,
-            hasViewInUrl: true,
-            windowRef: {
-                location: {
-                    pathname: '/map.html',
-                },
-                history: {
-                    replaceState: (...args) => {
-                        replaceCalls.push(args);
-                    },
-                },
-            },
-        }));
-
-        const beforeMoveend = replaceCalls.length;
-        doubles.trigger('moveend');
-
-        assert.strictEqual(storage.writes.length, 1);
-        assert.ok(replaceCalls.length > beforeMoveend);
     });
 });

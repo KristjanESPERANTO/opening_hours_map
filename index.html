@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
@@ -25,28 +25,27 @@
     <body>
         <noscript>You don't have JavaScript enabled and that is a good thing but this tool makes heavy use of JavaScript so you need to enable it in order to use this tool. If you don't trust the code that is going to be executed that is good as well. I encourage you to read all the source code on <a href="https://github.com/opening-hours/opening_hours.js">Github</a>. Also note that every commit and all releases are GPG signed. You might want to check this out as well :) Stay safe.</noscript>
 
-        <div id="map"></div>
+    <div id="map"></div>
 
-        <header id="header" class="content-section"></header>
+    <header id="header" class="content-section"></header>
 
-        <main>
-            <section id="tag_selector" class="content-section">
-                <label id="tag_selector_label" for="tag_selector_input" class="visually-hidden">Tag Selector</label>
-                <select id="tag_selector_input" name="tag_selector_input"></select>
-                <form id="userKey">
-                    <label for="key">or custom tag:</label>
-                    <input type="text" id="key" name="key" placeholder="e.g. opening_hours:kitchen" aria-label="Enter custom OSM tag">
-                </form>
-            </section>
+    <main>
+      <section id="tag_selector" class="content-section">
+        <label id="tag_selector_label" for="tag_selector_input" class="visually-hidden">Tag Selector</label>
+        <select id="tag_selector_input" name="tag_selector_input"></select>
+        <form id="userKey">
+          <label for="key">or custom tag:</label>
+          <input type="text" id="key" name="key" placeholder="e.g. opening_hours:kitchen" aria-label="Enter custom OSM tag" />
+        </form>
+      </section>
 
-            <section class="content-section">
-                <p id="map_description"></p>
-            </section>
+      <section class="content-section">
+        <p id="map_description"></p>
+      </section>
 
-            <section id="filter_selector" class="content-section"></section>
-        </main>
+      <section id="filter_selector" class="content-section"></section>
+    </main>
 
-        <footer id="footer" class="content-section"></footer>
-
-    </body>
+    <footer id="footer" class="content-section"></footer>
+  </body>
 </html>

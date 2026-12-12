@@ -29,11 +29,17 @@ taginfo.json: ./opening_hours.js/scripts/related_tags.txt ./opening_hours.js/scr
 	./opening_hours.js/scripts/gen_taginfo_json.js --key-file="$<" --template-file=taginfo_template.json > "$@"
 
 .PHONY: dependencies-get
-dependencies-get:
+dependencies-get: js/ol
 	git verify-commit HEAD || (echo "The author is signing all recent git commits. If the command failed because you don’t have ypid’s key in your keyring, you can import it from a keyserver and verify it’s authenticity." && exit 1)
 	git submodule update --init --recursive
 	npm ci
 	npm ci --prefix opening_hours.js
+
+## Copy OL10 ESM modules from node_modules to js/ol/ for local hosting.
+.PHONY: js/ol
+js/ol:
+	mkdir -p js/ol
+	cp -r node_modules/ol/. js/ol/
 
 .PHONY: deploy-on-all-servers
 deploy-on-all-servers: deploy-on-openingh.openstreetmap.de deploy-on-ypid.de

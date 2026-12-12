@@ -6,7 +6,6 @@
   "description": "Interactive map showing opening_hours tags from OpenStreetMap",
   "scripts": {
     "build": "rollup -c",
-    "dev": "vite --open '/?mock=true&lat=50.7374&lon=7.1106&zoom=13'",
     "test": "npm run test:unit && npm run test:html && npm run lint",
     "test:unit": "node --test 'test/unit/**/*.test.js'",
     "test:html": "html-validate 'index.html'",
